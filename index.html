@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sirajuddin — Raju-ju123</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: rgba(17, 17, 21, 0.72);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-hi: rgba(255, 255, 255, 0.38);
+      --text: #F4F4F5;
+      --muted: #8E8E98;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* Interactive white spider canvas behind everything */
+    #spiderCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 18px; border: 1px solid var(--border); border-radius: 999px;
+      background: rgba(10,10,14,0.68); backdrop-filter: blur(12px);
+      margin-bottom: 34px;
+    }
+    .brand { font-weight: 700; letter-spacing: 1px; font-size: 14px; }
+    .nav-links { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
+    .nav-links a { color: inherit; text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: #fff; }
+    .btn-sm {
+      background: #fff; color: #09090b; font-weight: 700; font-size: 12px;
+      padding: 7px 14px; border-radius: 999px; text-decoration: none;
+    }
+
+    .hero {
+      position: relative;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: center;
+      padding: 46px 40px; border-radius: 24px; border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(20,20,26,0.62), rgba(7,7,10,0.68));
+      backdrop-filter: blur(8px);
+      overflow: hidden; margin-bottom: 28px;
+    }
+    .hero::before {
+      content: ""; position: absolute; top: 0; left: -30%; width: 35%; height: 2px;
+      background: linear-gradient(90deg, transparent, #fff, transparent);
+      animation: sweep 4.5s linear infinite;
+    }
+    @keyframes sweep { 0% { left: -35%; } 100% { left: 110%; } }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #d4d4d8;
+      padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px;
+      background: rgba(255,255,255,0.05); margin-bottom: 18px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:.4;transform:scale(.9)} 50%{opacity:1;transform:scale(1.15)} }
+    h1 {
+      font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -1.5px;
+      background: linear-gradient(135deg, #fff 0%, #d4d4d8 52%, #6b6b74 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+    .hero p { color: #a1a1aa; font-size: 15px; line-height: 1.6; max-width: 500px; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary, .btn-ghost {
+      text-decoration: none; font-size: 13px; font-weight: 600; padding: 11px 20px; border-radius: 10px;
+      transition: transform .2s, border-color .2s;
+    }
+    .btn-primary { background: #fff; color: #09090b; }
+    .btn-ghost { background: rgba(20,20,26,0.8); color: #f4f4f5; border: 1px solid var(--border); }
+    .btn-primary:hover, .btn-ghost:hover { transform: translateY(-2px); border-color: var(--border-hi); }
+
+    .sparkles { position: relative; height: 220px; display: flex; align-items: center; justify-content: center; }
+    .star { position: absolute; filter: drop-shadow(0 0 18px rgba(255,255,255,0.22)); }
+    .s1 { width: 155px; animation: fl1 5.2s ease-in-out infinite; }
+    .s2 { width: 68px; top: 18px; left: 26px; animation: fl2 4.1s ease-in-out infinite; }
+    .s3 { width: 52px; bottom: 20px; right: 24px; animation: fl3 6s ease-in-out infinite; }
+    @keyframes fl1 { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-12px) scale(1.04)} }
+    @keyframes fl2 { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-8px) rotate(12deg)} }
+    @keyframes fl3 { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(8px) rotate(-10deg)} }
+
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 36px 0 16px; }
+    .sec-head h2 {
+      font-size: 28px; letter-spacing: -0.8px;
+      background: linear-gradient(90deg, #fff, #7a7a85); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      background: rgba(17,17,21,0.75); color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      transition: all .2s; backdrop-filter: blur(8px);
+    }
+    .filter-btn.active, .filter-btn:hover { background: #fff; color: #09090b; border-color: #fff; font-weight: 600; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      text-decoration: none; color: inherit;
+      padding: 24px; border-radius: 18px; border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(20,20,25,0.68) 0%, rgba(10,10,14,0.74) 100%);
+      backdrop-filter: blur(8px);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-hi);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+    .card-kicker { font-size: 11px; letter-spacing: 1.4px; color: var(--muted); margin-bottom: 10px; }
+    .card h3 { font-size: 20px; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 13.5px; color: #b4b4bc; line-height: 1.55; margin-bottom: 20px; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 7px;
+      background: #fff; color: #09090b;
+    }
+    .arrow { font-size: 13px; color: #d4d4d8; transition: transform .2s; }
+    .card:hover .arrow { transform: translate(4px, -2px); color: #fff; }
+
+    .footer {
+      margin-top: 48px; padding: 28px 20px; border-radius: 20px; border: 1px solid var(--border);
+      background: rgba(10,10,13,0.72); backdrop-filter: blur(8px); text-align: center;
+    }
+    .wm {
+      font-size: clamp(32px, 6vw, 62px); font-weight: 800; letter-spacing: 8px;
+      color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.22);
+    }
+    .footer small { display: block; margin-top: 8px; color: #71717a; letter-spacing: 2px; font-size: 11px; }
+
+    
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 680px;
+      margin: 26px auto 0;
+      text-align: left;
+    }
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      padding: 18px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(20,20,25,0.68) 0%, rgba(10,10,14,0.74) 100%);
+      backdrop-filter: blur(8px);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hi);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.5);
+    }
+    .contact-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+      flex-shrink: 0; font-size: 13px; font-weight: 800; color: #fff;
+      letter-spacing: 0.5px;
+    }
+    .contact-meta { min-width: 0; }
+    .contact-label { font-size: 11px; letter-spacing: 1.2px; color: var(--muted); text-transform: uppercase; }
+    .contact-val {
+      font-size: 13.5px; font-weight: 600; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; padding: 30px 22px; }
+      .sparkles { height: 140px; }
+      .nav-links { display: none; }
+    }
+      @media (max-width: 520px) { .contact-grid { grid-template-columns: 1fr; } }
+  
+    .video-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 460px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: #08080A;
+      overflow: hidden;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .video-banner video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .video-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.05), rgba(8,8,10,0.92));
+      pointer-events: none;
+    }
+    .video-fallback strong { color: #f4f4f5; font-size: 15px; letter-spacing: 0.5px; }
+    .video-fallback code {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 12px;
+    }
+
+  </style>
+</head>
+<body>
+  <canvas id="spiderCanvas"></canvas>
+
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">RAJU-JU123</div>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/Raju-ju123?tab=repositories" target="_blank" rel="noopener">Repositories</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="btn-sm" href="https://github.com/Raju-ju123" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+
+    <div class="video-banner">
+      <video id="heroVideo" src="./hero-anim.mp4" autoplay muted playsinline preload="auto"></video>
+      <div class="video-fallback" id="videoFallback">
+        <strong>HERO ANIMATION SLOT</strong>
+        <span>Taruh file <code>hero-anim.mp4</code> (detik 3–55, tanpa suara) di folder yang sama dengan <code>index.html</code></span>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <div class="pill"><span class="dot"></span> Aceh, Indonesia • Move your cursor</div>
+        <h1>Sirajuddin<br/>Full-Stack &amp; AI</h1>
+        <p>Mahasiswa Ilmu Komputer &amp; Full-Stack Developer yang membangun aplikasi web lokal-first, sistem POS praktis, dan solusi AI dengan Next.js, Laravel, PHP, Python, &amp; C.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#projects">Lihat Projects ↓</a>
+          <a class="btn-ghost" href="https://github.com/Raju-ju123" target="_blank" rel="noopener">Profil GitHub ↗</a>
+        </div>
+      </div>
+      <div class="sparkles" aria-hidden="true">
+        <svg class="star s1" viewBox="0 0 120 120" fill="none">
+          <defs>
+            <linearGradient id="st1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff"/><stop offset="45%" stop-color="#71717a"/><stop offset="75%" stop-color="#e4e4e7"/><stop offset="100%" stop-color="#18181b"/>
+            </linearGradient>
+          </defs>
+          <path d="M60 6 C60 44, 76 60, 114 60 C76 60, 60 76, 60 114 C60 76, 44 60, 6 60 C44 60, 60 44, 60 6 Z" fill="#0d0d10" stroke="url(#st1)" stroke-width="2.6"/>
+        </svg>
+        <svg class="star s2" viewBox="0 0 120 120" fill="none">
+          <path d="M60 10 C60 46, 74 60, 110 60 C74 60, 60 74, 60 110 C60 74, 46 60, 10 60 C46 60, 60 46, 60 10 Z" fill="#0d0d10" stroke="#e4e4e7" stroke-width="2.2"/>
+        </svg>
+        <svg class="star s3" viewBox="0 0 120 120" fill="none">
+          <path d="M60 14 C60 48, 72 60, 106 60 C72 60, 60 72, 60 106 C60 72, 48 60, 14 60 C48 60, 60 48, 60 14 Z" fill="#0d0d10" stroke="#a1a1aa" stroke-width="2"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="sec-head" id="projects">
+      <h2>Selected Projects</h2>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="system">System</button>
+        <button class="filter-btn" data-filter="ai">AI</button>
+      </div>
+    </div>
+
+    <div class="grid" id="projectGrid">
+      <a class="card" data-cat="web" href="https://github.com/Raju-ju123/learnloop_app-main" target="_blank" rel="noopener">
+        <div>
+          <div class="card-kicker">WEB APP • LARAVEL</div>
+          <h3>learnloop_app-main</h3>
+          <p>Aplikasi web pembelajaran berbasis Blade &amp; Laravel yang terstruktur rapi.</p>
+        </div>
+        <div class="card-foot"><span class="badge">Blade</span><span class="arrow">Buka Repo ↗</span></div>
+      </a>
+      <a class="card" data-cat="web" href="https://raju-portofoliodev.vercel.app/" target="_blank" rel="noopener">
+        <div>
+          <div class="card-kicker">FRONTEND • TYPESCRIPT</div>
+          <h3>portofolio</h3>
+          <p>Website portofolio pribadi modern dengan TypeScript dan tampilan responsif.</p>
+        </div>
+        <div class="card-foot"><span class="badge">Live Web</span><span class="arrow">Buka Website ↗</span></div>
+      </a>
+      <a class="card" data-cat="system" href="https://github.com/Raju-ju123/layanan_surat_kampung" target="_blank" rel="noopener">
+        <div>
+          <div class="card-kicker">SYSTEM • PHP</div>
+          <h3>layanan_surat_kampung</h3>
+          <p>Sistem informasi layanan surat kampung untuk mempercepat administrasi warga.</p>
+        </div>
+        <div class="card-foot"><span class="badge">PHP</span><span class="arrow">Buka Repo ↗</span></div>
+      </a>
+      <a class="card" data-cat="system" href="https://github.com/Raju-ju123/SISTEM_PARKIR" target="_blank" rel="noopener">
+        <div>
+          <div class="card-kicker">CAMPUS PROJECT • C</div>
+          <h3>SISTEM_PARKIR</h3>
+          <p>Proyek kampus untuk pengelolaan &amp; pencatatan sistem parkir menggunakan bahasa C.</p>
+        </div>
+        <div class="card-foot"><span class="badge">C</span><span class="arrow">Buka Repo ↗</span></div>
+      </a>
+      <a class="card" data-cat="ai" href="https://github.com/Raju-ju123/chat-bot.pertama" target="_blank" rel="noopener">
+        <div>
+          <div class="card-kicker">AI • AUTOMATION</div>
+          <h3>chat-bot.pertama</h3>
+          <p>Eksperimen awal membangun chatbot interaktif untuk otomasi percakapan.</p>
+        </div>
+        <div class="card-foot"><span class="badge">Chatbot</span><span class="arrow">Buka Repo ↗</span></div>
+      </a>
+      <a class="card" data-cat="web" href="https://github.com/Raju-ju123/projek-pertama" target="_blank" rel="noopener">
+        <div>
+          <div class="card-kicker">WEB BASICS • HTML</div>
+          <h3>projek-pertama</h3>
+          <p>Proyek fondasi web dasar menggunakan HTML untuk latihan struktur &amp; layout.</p>
+        </div>
+        <div class="card-foot"><span class="badge">HTML</span><span class="arrow">Buka Repo ↗</span></div>
+      </a>
+    </div>
+
+    
+    <footer class="footer">
+      <div class="wm">RAJU-JU123</div>
+      <div id="contact"><div class="contact-grid">
+      <a class="contact-card" href="https://www.instagram.com/raju.nrd_?utm_source=ig_web_button_share_sheet&amp;evlk=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">
+        <div class="contact-icon">IG</div>
+        <div class="contact-meta">
+          <div class="contact-label">Instagram</div>
+          <div class="contact-val">@raju.nrd_</div>
+        </div>
+      </a>
+      <a class="contact-card" href="https://www.tiktok.com/@raju60251?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener">
+        <div class="contact-icon">TT</div>
+        <div class="contact-meta">
+          <div class="contact-label">TikTok</div>
+          <div class="contact-val">@raju60251</div>
+        </div>
+      </a>
+      <a class="contact-card" href="https://wa.me/6281360239465" target="_blank" rel="noopener">
+        <div class="contact-icon">WA</div>
+        <div class="contact-meta">
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-val">081360239465</div>
+        </div>
+      </a>
+      <a class="contact-card" href="mailto:jubhogel@gmail.com">
+        <div class="contact-icon">@</div>
+        <div class="contact-meta">
+          <div class="contact-label">Email</div>
+          <div class="contact-val">jubhogel@gmail.com</div>
+        </div>
+      </a>
+    </div></div>
+      <small>BUILD SIMPLE • SHIP PRACTICAL • KEEP LEARNING</small>
+    </footer>
+  </div>
+
+  <script>
+    // Filter buttons
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#projectGrid .card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach(c => {
+          c.style.display = (f === 'all' || c.dataset.cat === f) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Interactive white spider / neural creature cursor effect
+    (() => {
+      const canvas = document.getElementById('spiderCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+
+      const { sin, cos, PI, hypot, min, max } = Math;
+      const rnd = (x = 1, dx = 0) => Math.random() * x + dx;
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const many = (n, f) => [...Array(n)].map((_, i) => f(i));
+      const pt = (x, y) => ({ x, y });
+      const noise = (x, y, t = 101) => {
+        const w0 = sin(0.3 * x + 1.4 * t + 2.0 + 2.5 * sin(0.4 * y - 1.3 * t + 1.0));
+        const w1 = sin(0.2 * y + 1.5 * t + 2.8 + 2.3 * sin(0.5 * x - 1.2 * t + 0.5));
+        return w0 + w1;
+      };
+
+      function drawCircle(x, y, r) {
+        ctx.beginPath();
+        ctx.ellipse(x, y, r, r, 0, 0, PI * 2);
+        ctx.fill();
+      }
+
+      function drawLine(x0, y0, x1, y1) {
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        many(18, i => {
+          i = (i + 1) / 18;
+          const x = lerp(x0, x1, i);
+          const y = lerp(y0, y1, i);
+          const k = noise(x / 8 + x0, y / 8 + y0) * 1.4;
+          ctx.lineTo(x + k, y + k);
+        });
+        ctx.stroke();
+      }
+
+      function spawn() {
+        const pts = many(280, () => ({
+          x: rnd(innerWidth),
+          y: rnd(innerHeight),
+          len: 0,
+          r: 0,
+        }));
+        const pts2 = many(9, i => ({
+          x: cos((i / 9) * PI * 2),
+          y: sin((i / 9) * PI * 2),
+        }));
+
+        const seed = rnd(100);
+        let tx = rnd(innerWidth);
+        let ty = rnd(innerHeight);
+        let x = rnd(innerWidth);
+        let y = rnd(innerHeight);
+        const kx = rnd(0.5, 0.5);
+        const ky = rnd(0.5, 0.5);
+        const walkRadius = pt(rnd(50, 50), rnd(50, 50));
+        const r = max(innerWidth, innerHeight) / rnd(9, 7);
+
+        function paintPt(p) {
+          pts2.forEach(p2 => {
+            if (!p.len) return;
+            drawLine(
+              lerp(x + p2.x * r, p.x, p.len * p.len),
+              lerp(y + p2.y * r, p.y, p.len * p.len),
+              p.x,
+              p.y
+            );
+          });
+          drawCircle(p.x, p.y, p.r);
+        }
+
+        return {
+          follow(cx, cy) {
+            tx = cx;
+            ty = cy;
+          },
+          tick(t) {
+            const selfMoveX = cos(t * kx + seed) * walkRadius.x;
+            const selfMoveY = sin(t * ky + seed) * walkRadius.y;
+            const fx = tx + selfMoveX;
+            const fy = ty + selfMoveY;
+
+            x += min(innerWidth / 90, (fx - x) / 10);
+            y += min(innerHeight / 90, (fy - y) / 10);
+
+            let i = 0;
+            pts.forEach(p => {
+              const dx = p.x - x;
+              const dy = p.y - y;
+              const len = hypot(dx, dy);
+              let pr = min(2, innerWidth / max(len, 1) / 5);
+              const increasing = len < innerWidth / 9.5 && i++ < 8;
+              const dir = increasing ? 0.12 : -0.1;
+              if (increasing) pr *= 1.5;
+              p.r = pr;
+              p.len = max(0, min(p.len + dir, 1));
+              paintPt(p);
+            });
+          }
+        };
+      }
+
+      const spiders = many(2, spawn);
+
+      addEventListener('pointermove', e => {
+        spiders.forEach(spider => spider.follow(e.clientX, e.clientY));
+      });
+
+      requestAnimationFrame(function anim(t) {
+        if (w !== innerWidth) w = canvas.width = innerWidth;
+        if (h !== innerHeight) h = canvas.height = innerHeight;
+        ctx.fillStyle = '#050507';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.52)';
+        ctx.lineWidth = 1.05;
+        t /= 1000;
+        spiders.forEach(spider => spider.tick(t));
+        requestAnimationFrame(anim);
+      });
+    })();
+  
+    // Hero video loop with exact 3-second pause after ending
+    (() => {
+      const v = document.getElementById('heroVideo');
+      const fb = document.getElementById('videoFallback');
+      if (!v) return;
+      let restartTimer = null;
+      const hideFallback = () => { if (fb) fb.style.display = 'none'; };
+      v.addEventListener('loadeddata', hideFallback);
+      v.addEventListener('playing', hideFallback);
+      v.addEventListener('ended', () => {
+        clearTimeout(restartTimer);
+        restartTimer = setTimeout(() => {
+          v.currentTime = 0;
+          v.play().catch(() => {});
+        }, 3000);
+      });
+    })();
+
+  </script>
+</body>
+</html>

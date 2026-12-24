@@ -1,0 +1,113 @@
+<svg width="960" height="360" viewBox="0 0 960 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="topGlow" cx="72%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#2A2A30" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#0E0E10" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#08080A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metalText" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#D4D4D8"/>
+      <stop offset="100%" stop-color="#6B6B74"/>
+    </linearGradient>
+    <linearGradient id="chromeStar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#7A7A82"/>
+      <stop offset="65%" stop-color="#E8E8ED"/>
+      <stop offset="100%" stop-color="#26262B"/>
+    </linearGradient>
+    <linearGradient id="borderFade" x1="0" y1="0" x2="960" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+    </linearGradient>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .pillTxt { font: 500 12px 'Segoe UI', Arial, sans-serif; fill: #D4D4D8; letter-spacing: 0.4px; }
+      .h1 { font: 700 54px 'Segoe UI', Arial, sans-serif; fill: url(#metalText); letter-spacing: -1.5px; }
+      .h2 { font: 600 44px 'Segoe UI', Arial, sans-serif; fill: url(#metalText); letter-spacing: -1.2px; }
+      .sub { font: 400 15px 'Segoe UI', Arial, sans-serif; fill: #8E8E98; }
+      .btnDark { font: 600 13px 'Segoe UI', Arial, sans-serif; fill: #E4E4E7; }
+      .btnLight { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #0A0A0C; }
+
+      .float1 { animation: f1 5.5s ease-in-out infinite; transform-origin: 730px 180px; }
+      .float2 { animation: f2 4.2s ease-in-out infinite; transform-origin: 625px 108px; }
+      .float3 { animation: f3 6.2s ease-in-out infinite; transform-origin: 835px 258px; }
+      .dotPulse { animation: dp 2s ease-in-out infinite; }
+      .sheen { animation: sh 4.5s linear infinite; }
+
+      @keyframes f1 {
+        0%, 100% { transform: translateY(0px) scale(1); opacity: 0.92; }
+        50% { transform: translateY(-10px) scale(1.04); opacity: 1; }
+      }
+      @keyframes f2 {
+        0%, 100% { transform: translateY(0px) scale(0.96); opacity: 0.72; }
+        50% { transform: translateY(-7px) scale(1.06); opacity: 0.98; }
+      }
+      @keyframes f3 {
+        0%, 100% { transform: translateY(0px) scale(1); opacity: 0.65; }
+        50% { transform: translateY(8px) scale(0.92); opacity: 0.9; }
+      }
+      @keyframes dp {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+      @keyframes sh {
+        0% { transform: translateX(-280px); opacity: 0; }
+        20% { opacity: 0.45; }
+        80% { opacity: 0.45; }
+        100% { transform: translateX(980px); opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <!-- Card frame -->
+  <rect x="4" y="4" width="952" height="352" rx="22" fill="#08080A" stroke="url(#borderFade)" stroke-width="1.5"/>
+  <rect x="4" y="4" width="952" height="352" rx="22" fill="url(#grid)"/>
+  <rect x="4" y="4" width="952" height="352" rx="22" fill="url(#topGlow)"/>
+
+  <!-- Top moving silver sheen line -->
+  <rect x="0" y="4" width="220" height="2" rx="1" fill="#FFFFFF" class="sheen"/>
+
+  <!-- Status pill -->
+  <rect x="52" y="54" width="232" height="28" rx="14" fill="#141417" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <circle cx="68" cy="68" r="3.8" fill="#E4E4E7" class="dotPulse"/>
+  <text x="80" y="72" class="pillTxt">Raju-ju123 • Aceh, Indonesia</text>
+
+  <!-- Hero typography -->
+  <text x="52" y="148" class="h1">Sirajuddin</text>
+  <text x="52" y="200" class="h2">Full-Stack &amp; AI Dev</text>
+  <text x="52" y="236" class="sub">Computer Science student crafting local-first web apps,</text>
+  <text x="52" y="257" class="sub">practical POS systems &amp; Python AI solutions.</text>
+
+  <!-- Minimal buttons -->
+  <rect x="52" y="284" width="150" height="38" rx="10" fill="#FFFFFF"/>
+  <text x="127" y="308" text-anchor="middle" class="btnLight">Next.js • Laravel</text>
+  <rect x="214" y="284" width="136" height="38" rx="10" fill="#121216" stroke="#FFFFFF" stroke-opacity="0.18"/>
+  <text x="282" y="308" text-anchor="middle" class="btnDark">Python • C</text>
+
+  <!-- Floating chrome 4-point sparkle stars -->
+  <g class="float1" filter="url(#softGlow)">
+    <path d="M730 92 C730 156, 756 180, 818 180 C756 180, 730 204, 730 268 C730 204, 704 180, 642 180 C704 180, 730 156, 730 92 Z"
+          fill="#0C0C0E" stroke="url(#chromeStar)" stroke-width="3.2"/>
+    <path d="M730 112 C730 162, 750 180, 798 180 C750 180, 730 198, 730 248 C730 198, 710 180, 662 180 C710 180, 730 162, 730 112 Z"
+          fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1"/>
+  </g>
+  <g class="float2">
+    <path d="M625 60 C625 94, 639 108, 673 108 C639 108, 625 122, 625 156 C625 122, 611 108, 577 108 C611 108, 625 94, 625 60 Z"
+          fill="#0C0C0E" stroke="url(#chromeStar)" stroke-width="2.2"/>
+  </g>
+  <g class="float3">
+    <path d="M835 224 C835 247, 844 258, 869 258 C844 258, 835 269, 835 292 C835 269, 826 258, 801 258 C826 258, 835 247, 835 224 Z"
+          fill="#0C0C0E" stroke="url(#chromeStar)" stroke-width="1.8"/>
+  </g>
+</svg>

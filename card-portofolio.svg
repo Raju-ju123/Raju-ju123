@@ -1,0 +1,30 @@
+<svg width="468" height="168" viewBox="0 0 468 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pc1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#16161C"/>
+      <stop offset="100%" stop-color="#0B0B0E"/>
+    </linearGradient>
+    <style>
+      .k { font: 600 11px 'Segoe UI', Arial, sans-serif; fill: #8E8E98; letter-spacing: 1.5px; }
+      .t { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #FFFFFF; }
+      .d { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #A1A1AA; }
+      .b { font: 700 11px 'Segoe UI', Arial, sans-serif; fill: #0A0A0C; }
+      .go { font: 600 12px 'Segoe UI', Arial, sans-serif; fill: #E4E4E7; }
+      .pulse { animation: pl 2.6s ease-in-out 0.45s infinite; }
+      .arrow { animation: ar 2.2s ease-in-out 0.45s infinite; }
+      @keyframes pl { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @keyframes ar { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(5px); } }
+    </style>
+  </defs>
+  <rect x="3" y="3" width="462" height="162" rx="16" fill="url(#pc1)" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+  <circle cx="28" cy="30" r="3.5" fill="#E4E4E7" class="pulse"/>
+  <text x="40" y="34" class="k">FRONTEND  •  TYPESCRIPT</text>
+  <text x="24" y="66" class="t">portofolio</text>
+  <text x="24" y="90" class="d">Website portofolio pribadi modern</text>
+  <text x="24" y="108" class="d">berbasis TypeScript dengan UI bersih.</text>
+  <rect x="24" y="124" width="112" height="26" rx="7" fill="#FFFFFF"/>
+  <text x="80" y="141" text-anchor="middle" class="b">TypeScript</text>
+  <g class="arrow">
+    <text x="442" y="141" text-anchor="end" class="go">Buka Repo  ↗</text>
+  </g>
+</svg>
